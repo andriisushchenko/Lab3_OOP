@@ -1,0 +1,50 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="lab3.MainPage"
+             Title="JSON Dispatcher">
+
+    <Grid RowDefinitions="Auto, Auto, *, Auto" Padding="10" RowSpacing="10">
+
+        <HorizontalStackLayout Grid.Row="0" Spacing="10">
+            <Button Text="Load" Clicked="BtnLoad_Clicked"/>
+            <Button Text="Save" Clicked="BtnSave_Clicked"/>
+            <Button Text="About program" Clicked="BtnAbout_Clicked" BackgroundColor="LightBlue" TextColor="Black"/>
+        </HorizontalStackLayout>
+
+        <VerticalStackLayout Grid.Row="1" BackgroundColor="#F0F0F0" Padding="5">
+            <Label Text="Search (Filter)" FontAttributes="Bold" TextColor="Black"/>
+            <HorizontalStackLayout Spacing="5">
+                <Entry x:Name="SearchName" Placeholder="Name" WidthRequest="100" TextColor="Black" />
+                <Entry x:Name="SearchSurname" Placeholder="Surname" WidthRequest="100" TextColor="Black"/>
+                <Entry x:Name="SearchRating" Placeholder="Rating" Keyboard="Numeric" WidthRequest="80 " TextColor="Black"/>
+                <Button Text="Search" Clicked="BtnSearch_Clicked"/>
+                <Button Text="Clear" Clicked="BtnReset_Clicked"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+
+        <CollectionView x:Name="ItemsCollectionView" Grid.Row="2" SelectionMode="Single">
+            <CollectionView.Header>
+                <Grid ColumnDefinitions="*,*,*">
+                    <Label Text="Name" FontAttributes="Bold" Padding="5"/>
+                    <Label Text="Surname" FontAttributes="Bold" Grid.Column="1" Padding="5"/>
+                    <Label Text="Rating" FontAttributes="Bold" Grid.Column="2" Padding="5"/>
+                </Grid>
+            </CollectionView.Header>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*,*,*">
+                        <Label Text="{Binding Name}" Padding="5"/>
+                        <Label Text="{Binding Surname}" Grid.Column="1" Padding="5"/>
+                        <Label Text="{Binding Rating}" Grid.Column="2" Padding="5"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <HorizontalStackLayout Grid.Row="3" Spacing="10" HorizontalOptions="End">
+            <Button Text="Add" Clicked="BtnAdd_Clicked" BackgroundColor="Green"/>
+            <Button Text="Edit" Clicked="BtnEdit_Clicked" BackgroundColor="Orange"/>
+            <Button Text="Remove" Clicked="BtnRemove_Clicked" BackgroundColor="Red"/>
+        </HorizontalStackLayout>
+    </Grid>
+</ContentPage>

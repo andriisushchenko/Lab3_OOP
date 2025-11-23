@@ -1,0 +1,12 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="lab3.AboutPage"
+             Title="About">
+    <VerticalStackLayout Padding="30" HorizontalOptions="Center" VerticalOptions="Center">
+        <Label Text="JSON File Manager" FontSize="20" FontAttributes="Bold" />
+        <Label Text="Student: Andrii Sushchenko" />
+        <Label Text="Group: K-24" />
+        <Label Text="Year: 2025" />
+        <Button Text="OK" Margin="0,20,0,0" Clicked="BtnOk_Clicked"/>
+    </VerticalStackLayout>
+</ContentPage>
